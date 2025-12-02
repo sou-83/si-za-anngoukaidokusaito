@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗号解読チャレンジ（シーザー暗号編）</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <main>
+        <h1>暗号解読チャレンジ</h1>
+
+        <section id="start-screen">
+            <h2>実験参加へようこそ</h2>
+            <p>これは、暗号の解き方とヒントに関する簡単な実験です。</p>
+            <p>準備ができたら、下のボタンを押してスタート！**時間が計測されます**。</p>
+            <p style="font-weight: bold; color: #d35400;">（制限時間：5分）</p>
+            <button id="start-button">チャレンジを始める</button>
+        </section>
+
+        <section id="experiment-screen" style="display: none;">
+            
+            <button class="accordion-header" id="rule-accordion-button">
+                🔑 ルール (クリックで開閉) ⚠️ 途中でページを更新しないでください
+            </button>
+            <div class="accordion-content open">
+                <p>あるルールに基づいて、アルファベットが「ずらされて」います。</p>
+                <p>元の文章（5文字の英単語）が何だったか、解読してください。</p>
+                <p>ヒントを見るボタンを押すことで1~3回まで見ることができます。</p>
+                <p style="font-weight: bold; color: #d35400;">このチャレンジには5分の制限時間があります。</p>
+                <p style="font-weight: bold;">【重要】チャレンジ中は、ブラウザの更新（リロード）を行わないでください。</p>
+            </div>
+            
+            <hr>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <p style="font-size: 1.2em;">かかった時間: <span id="timer-display" style="font-weight: bold; color: #007bff;">0.00 秒</span></p>
+                </div>
+            
+            <hr>
+
+            <h2>暗号化された文章:</h2>
+            <div id="ciphertext-display">KHOOR</div>
+
+            <div class="hint-area" style="margin-top: 20px; margin-bottom: 20px;">
+                <button id="hint-button">💡 ヒントを見る</button>
+            </div>
+            
+            <p id="hint-display" class="hint-message" style="display: none;"></p>
+            
+            <hr>
+
+            <div id="decryption-interface">
+                <h2>あなたの解読結果</h2>
+                
+                <label for="plaintext-input">元の文章（半角大文字の英単語）:</label>
+                <textarea id="plaintext-input" rows="2" placeholder="解読した元の文章を入力 (例: APPLE)"></textarea>
+
+                <div style="margin-top: 15px;">
+                    <button id="submit-button">結果を提出し、チェック</button>
+                    <button id="giveup-button" class="secondary-button">ギブアップ</button>
+                </div>
+                
+                <p id="message-area" style="margin-top: 10px; font-size: 1.1em; font-weight: bold; color: #d35400;"></p>
+            </div>
+        </section>
+
+        <section id="survey-screen" style="display: none;">
+            <h2 id="final-message" style="color: #28a745; text-align: center; font-size: 2em; margin-bottom: 30px;"></h2>
+
+            <h2>チャレンジ終了：アンケートとデータ送信</h2>
+
+            <div class="survey-form">
+                <h3>1. 暗号解読の経験はありますか？</h3>
+                <label><input type="radio" name="knowledge" value="NONE" checked> 全くない</label>
+                <label><input type="radio" name="knowledge" value="LITTLE"> 少しある（パズル程度）</label>
+                <label><input type="radio" name="knowledge" value="MUCH"> 詳しい知識がある</label>
+
+                <h3 style="margin-top: 20px;">2. この暗号の難易度はどうでしたか？</h3>
+                <label><input type="radio" name="difficulty" value="1"> 1: 非常に簡単だった</label>
+                <label><input type="radio" name="difficulty" value="2"> 2: 簡単だった</label>
+                <label><input type="radio" name="difficulty" value="3" checked> 3: ちょうどよかった</label>
+                <label><input type="radio" name="difficulty" value="4"> 4: 難しかった</label>
+                <label><input type="radio" name="difficulty" value="5"> 5: 非常に難しかった</label>
+
+                <h3 style="margin-top: 20px;">3. チャレンジは楽しかったですか？ (満足度)</h3>
+                <label><input type="radio" name="satisfaction" value="1"> 1: 全く楽しくなかった</label>
+                <label><input type="radio" name="satisfaction" value="2"> 2: あまり楽しくなかった</label>
+                <label><input type="radio" name="satisfaction" value="3" checked> 3: どちらとも言えない</label>
+                <label><input type="radio" name="satisfaction" value="4"> 4: 楽しかった</label>
+                <label><input type="radio" name="satisfaction" value="5"> 5: 非常に楽しかった</label>
+
+                <h3 style="margin-top: 20px;">4. 「自力で解けた」という達成感はありますか？</h3>
+                <label><input type="radio" name="accomplishment" value="1"> 1: 全く感じなかった</label>
+                <label><input type="radio" name="accomplishment" value="2"> 2: あまり感じなかった</label>
+                <label><input type="radio" name="accomplishment" value="3" checked> 3: どちらとも言えない</label>
+                <label><input type="radio" name="accomplishment" value="4"> 4: 感じた</label>
+                <label><input type="radio" name="accomplishment" value="5"> 5: 非常に強く感じた</label>
+            </div>
+            
+            <hr>
+            
+            <button id="send-data-button">研究データを送る</button>
+            <p id="data-status" style="margin-top: 10px; font-weight: bold;"></p>
+            
+            <div id="personal-data-display" style="margin-top: 30px; padding: 15px; border: 1px dashed #ccc; background-color: #f9f9f9; display: none;">
+                <h3>あなたのチャレンジ結果：</h3>
+                <p id="time-spent"></p>
+                <p id="attempts-made"></p>
+                <p id="group-assigned"></p>
+                <p id="hints-used"></p>
+                <p style="margin-top: 15px; font-weight: bold; color: #1e7e34;">ご協力ありがとうございました！</p>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
